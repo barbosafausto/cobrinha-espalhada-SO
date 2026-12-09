@@ -132,6 +132,10 @@ void clock_thread() {
             sem_post(&sem_board_mutex);
         }
 
+        // A saida pedida pela UI foi processada pelo proprio relogio.
+        // Nao iniciar uma nova barreira se a partida terminou.
+        if (!game.running) break;
+
         // 1) Libera as duas cobras para a fase 1 (em paralelo)
         for (int i = 0; i < NUM_SNAKES; i++) sem_post(&sem_tick_start[i]);
 

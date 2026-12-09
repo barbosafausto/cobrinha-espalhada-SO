@@ -90,6 +90,7 @@ void snake_thread(int id);                  // thread responsável pelo gerencia
 
 // ---------------- Pessoa B (Leo): entrada e exibição ----------------
 void ui_init();                  // inicializa ncurses
+bool ui_restart_requested();    // consultada pela main apos ui_end
 void ui_end();                   // finaliza ncurses
 void input_thread();             // PRODUTOR: lê teclas e chama push_key
 void render_thread();            // espera sem_render e desenha (com sem_board_mutex)
