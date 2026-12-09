@@ -5,10 +5,12 @@
 
 #include <cstdio>
 #include <thread>
+#include <ctime>
 
 using namespace std;
 
 int main() {
+    srand(time(nullptr));
     init_semaphores();
     init_game();          // ANTES das threads 
     ui_init();

@@ -19,6 +19,8 @@ sem_t sem_board_mutex;
 sem_t sem_tick_start[NUM_SNAKES];
 sem_t sem_tick_done;
 sem_t sem_render;
+sem_t sem_poison_slots;
+sem_t sem_food_slots;
 
 // ---------------- Funções auxiliares ----------------
 Direction opposite(Direction d) {
@@ -51,6 +53,8 @@ void init_semaphores() {
     sem_init(&sem_board_mutex, 0, 1);   // binário: 1 = livre
     sem_init(&sem_tick_done, 0, 0);
     sem_init(&sem_render, 0, 0);
+    sem_init(&sem_poison_slots, 0, MAX_POISON); //Inicializa o semáforo para controlar as vagas livres de veneno
+    sem_init(&sem_food_slots, 0, 1); //Inicializa o semáforo para controlar as vagas livres da comida
     for (int i = 0; i < NUM_SNAKES; i++) sem_init(&sem_tick_start[i], 0, 0);
 }
 
@@ -58,6 +62,8 @@ void destroy_semaphores() {
     sem_destroy(&sem_board_mutex);
     sem_destroy(&sem_tick_done);
     sem_destroy(&sem_render);
+    sem_destroy(&sem_poison_slots); //Destrói o semáforo dos venenos
+    sem_destroy(&sem_food_slots);  //Destrói o semáforo da comida
     for (int i = 0; i < NUM_SNAKES; i++) sem_destroy(&sem_tick_start[i]);
 }
 
@@ -146,4 +152,6 @@ void clock_thread() {
     // Encerramento: acorda quem pode estar dormindo num semáforo
     for (int i = 0; i < NUM_SNAKES; i++) sem_post(&sem_tick_start[i]);
     sem_post(&sem_render);
+    sem_post(&sem_poison_slots); //Acorda a poison_thread
+    sem_post(&sem_food_slots); //Acorda a food_thread
 }

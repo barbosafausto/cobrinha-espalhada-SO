@@ -68,6 +68,16 @@ extern sem_t sem_tick_done;
 //                    wait: feito pela thread de renderização (espera o relógio enviar um post)
 extern sem_t sem_render;
 
+//sem_poison_slots      (inicia em MAX_POISON) Controla as vagas livres para venenos no tabuleiro
+//                      wait: feito pela thread "poison_thread", e feito antes de se colocar o veneno no tabuleiro
+//                      post: feito pela função "resolve_tick", e ocorre quando uma cobra come um veneno
+extern sem_t sem_poison_slots;
+
+//sem_food_slots        (inicia em 1) Controla as vagas livres para a comida
+//                      wait: feito pela thread "food_thread", e feito antes de se colocar a comida no tabuleiro
+//                      post: feito pela função "resolve_tick", e ocorre quando uma cobra come a comida
+extern sem_t sem_food_slots; 
+
 // ---------------- Pessoa A (Fausto): motor (engine.cpp) ----------------
 Direction opposite(Direction d);            // direção oposta de uma direção qualquer
 Point move_point(Point p, Direction d);     // move o ponto na direção fornecida
